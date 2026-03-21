@@ -1,6 +1,6 @@
 <template>
     <div>
-    <h1>Home Page123</h1>
+   
     <ProductList/>
     </div>
 </template>
