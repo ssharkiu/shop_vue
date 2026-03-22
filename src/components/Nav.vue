@@ -1,4 +1,5 @@
 <template>
+    
     <el-menu class="el-menu-demo" mode="horizontal" :ellipsis="false"  @select="FindProductByCategory">
         <div class="flex-grow"/>
         <el-menu-item index="feature">首页</el-menu-item>
@@ -22,6 +23,8 @@
     const Categories = useCategory();
     const ProductList = useProductList();
 
+    const router = useRouter();
+
     onMounted(async () => {
         await Categories.getCategories();
     });
@@ -29,9 +32,8 @@
         if(url!=="feature"){
             console.log(url);
          await ProductList.getProductsByCategory(url);}
-            else{
-                await ProductList.getAllProduct();
-            }
+          
+           router.push({ path: `/product/${url}` });
     }
 
 </script>
@@ -39,5 +41,7 @@
 
 <style scoped>
 
-
+.flex-grow {
+    flex-grow: 1;
+}
 </style>

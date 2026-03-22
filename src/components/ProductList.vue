@@ -22,9 +22,10 @@
                 <p>{{ product.description }}</p>
 
                 <!-- 产品价格（如果有变体） -->
-                <template v-if="product.variant!=null && product.variant.length>0">
+                <template v-if="product.variants!=null && product.variants.length>0">
                     <h5 class="price">{{ getMinPrice(product) }}</h5>
                 </template>
+                
             </div>
         </div>
     </div>
@@ -37,15 +38,20 @@ import useProductList from "@/stores/useProductList";
 // 导入 Vue 的 onMounted 生命周期钩子
 import { onMounted } from "vue";
 // 导入路由（用于导航到产品详情页）
-import router from "@/router";
+import { useRouter } from "vue-router";
 
 // 创建产品列表存储实例
 const ProductList = useProductList();
 
+const route = useRouter();
 // 组件挂载时获取产品数据
 onMounted(async () => {
     // 调用存储中的方法获取所有产品
-    await ProductList.getAllProduct();
+    if(ProductList.Products.length==0)
+{
+    await ProductList.getProductsByCategory(route.params.url);
+
+}
 });
 
 /**
@@ -53,7 +59,7 @@ onMounted(async () => {
  * @param {number} id - 产品ID
  */
 function detail(id) {
-    router.push({
+    route.push({
         path: `/detail/${id}`
     });
 }
@@ -84,52 +90,55 @@ const getMinPrice = function GetPriceText(product) {
 </script>
 
 
-<style scoped> 
-    /* 容器样式 */
-    .container .product {
-        width: 100%;
-    }
+<style scoped>
+.container .product {
+    width: 100%;
+}
 
-    /* 产品图片样式 */
-    .media-img {
-        margin: 20px;
-        max-height: 200px;
-        max-width: 200px;
-        border-radius: 6px;
-        margin-bottom: 10px;
-        transition: transform .2s;
-        flex: 1;
-    }
+.media-img {
+    /* margin: 20px;
+    max-height: 200px;
+    max-width: 200px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: transform .2s;
+    flex: 1; */
+      margin: 20px;
+    /* 固定宽高，所有图片完全一致 */
+    width: 200px;
+    height: 200px;
+    /* 保持图片比例，不拉伸变形，填满容器 */
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: transform .2s;
+}
 
-    /* 链接悬停样式 */
-    a:hover {
-        color: purple;
-        text-decoration: underline;
-    }
+a:hover {
+    color: purple;
+    text-decoration: underline;
+}
 
-    /* 图片悬停效果 */
-    .media-img:hover {
-        transform: scale(1.1);
-    }
+.media-img:hover {
+    transform: scale(1.1);
+}
 
-    /* 产品卡片样式 */
-    .product {
-        width: 200px;
-        text-align: center;
-        display: flex;
-    }
+.product {
+    width: 200px;
+    text-align: center;
+    display: flex;
+}
 
-    /* 产品信息样式 */
-    .media-body {
-        text-align: left;
-        flex: 1;
-        margin-left: 20px;
+.media-body {
+    text-align: left;
+    flex: 1;
+    margin-left: 20px;
 }
 
 .price {
     color: green;
 }
-   </style>
+</style>
 
 
 

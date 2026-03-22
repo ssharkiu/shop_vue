@@ -46,6 +46,11 @@ const useProductList = defineStore("productList", {
                 this.Products = res.data.data
             })
         },
+         async getProductsByFeatured() {
+            await axios.get(Base_URL + "api/Product/GetFeaturedProducts").then(res => {
+                this.Products = res.data.data
+            })
+    },
     }
 });
 

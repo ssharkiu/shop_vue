@@ -16,18 +16,17 @@ const router = createRouter({
     
     // 路由规则配置
     routes: [
-        {
-            path: "/",  // 根路径
-            // name: "Home",  // 路由名称
-            // component: Home  // 对应的组件
+           {
+            path: "/", redirect: "/product/feature"
         },
-        // 可以在这里添加更多路由规则
-        // 例如：
-        // {
-        //     path: "/detail/:id",
-        //     name: "ProductDetail",
-        //     component: () => import("@/pages/ProductDetail.vue")
-        // }
+        {
+            path: "/product/feature", component: () => import("@/components/FeaturedProduct.vue")
+        },
+        {
+            path: "/product/:url", component: () => import("@/components/ProductList.vue")
+        },
+       
+       
     ]
 });
 
